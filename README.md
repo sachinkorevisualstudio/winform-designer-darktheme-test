@@ -1,138 +1,77 @@
-# 🚀 Model IntelliSense for Java Spring Boot Thymeleaf
+# WinForms Designer Extension for VS Code
+
+A Visual Studio Code extension that provides a visual designer for Windows Forms applications targeting .NET 8.
+hobby project open source free(diy)
+## Features
+
+- Visual form designer with drag-and-drop controls
+- Two-way code synchronization between designer and code
+- Property editor for form controls
+- Support for common WinForms controls
+- Dark theme fixed designer
+
+it may have bugs for serious development by using it not recommended use by own your risk!!!
+## Installation
+
+1. Download the extension files
+2. Copy them to a folder named `winforms-designer-extension`
+3. Open the folder in VS Code
+4. Press `F5` to run the extension in a new Extension Development Host window
+
+## Usage
+create new project by commandline /terminal of vs code
+  dotnet new winforms -n MyWinFormsApp -f net8.0
+  cd MyWinFormsApp
+
+1. Right-click on a folder in the Explorer pane
+
+3. Right-click on a `.Designer.cs` file and select "Open with WinForms Designer"
+4. Use the toolbox to drag controls onto the form
+5. Use the properties panel to customize control properties
+6. Changes are automatically synchronized with the code file
+
+## Supported Controls
+
+- Button
+- TextBox
+- Label
+- ComboBox
+- CheckBox
+- DateTimePicker
+- DataGridView
+- MenuStrip
+- 
+- RichTextBox
 
 
+## Keyboard Shortcuts
 
-## ✨ Features
+enter key to generate name ,event method after input
 
-Intelligent autocompletion for Spring Boot model fields in Thymeleaf templates:
+## Requirements
 
-- **Automatic Model Detection**  
-  Scans `@Entity`, `@Controller`, and service classes
-- **Smart Field Suggestions**  
-  Intellisense for `${student.name}`, `*{mobileNumber}`, etc.
-- **Lombok & Record Support**  
-  Works with `@Data`, `@Getter`, and Java records
-- **Deep Spring Integration**  
-  Understands `model.addAttribute()` mappings
-- **Real-time Updating**  
-  Rescans project every 10 seconds
-- **Manual Refresh**  
-  On-demand model rescanning
+- Visual Studio Code 1.60.0 or later
+- .NET 8 SDK
 
-**Supported Field Types**:
-- Entity fields (JPA/Hibernate)
-- Getter methods (standard and boolean is*)
-- Lombok-generated properties
-- Record class components
-- Nested model properties
+## Known Issues
 
-![Thymeleaf IntelliSense Demo](https://example.com/demo.gif)
+- Complex form parsing may have limitations
+- Some advanced WinForms controls are not yet supported
+-its just very basic test project it may have alot of improvements needed ,its open source you can take it and implement if you need.
+do it yourself.
 
-## 📦 Installation
+How to Use
+Create a new folder for your extension
 
-1. Open **Extensions** in VS Code (`Ctrl+Shift+X`)
-2. Search for `Model IntelliSense for Java Spring Boot Thymeleaf`
-3. Click **Install**
-4. Reload VS Code when prompted
+Add all the files with the provided content
 
-**Prerequisites**:  
-- Java Spring Boot project
-- Thymeleaf template files (.html)
+Open the folder in VS Code
 
-## 🚀 Usage
+Run npm install to install dependencies
 
-### Automatic Suggestions
-1. Open any Thymeleaf HTML file
-2. Type `${` or `*{`
-3. Start typing model variable name:
-   ```html
-   <td th:text="${student.▌"></td>
+Press F5 to launch a new Extension Development Host window
 
+In the new window, create a new folder and use the "Create New WinForm" command
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   more info: optional to read // 
-
-
-
-
-
-See field suggestions (e.g., name, mobileNumber, fees)
-
-Manual Rescan
-Press Ctrl+Shift+P
-
-Run Model IntelliSense: Rescan Models command
-
-See confirmation notification:
-
-text
-✅ Loaded 15 models, mapped 8 template variables
-🛠 Configuration
-Add to your VS Code settings.json:
-
-json
-{
-  "modelIntellisense.autoScanInterval": 15000,
-  "modelIntellisense.ignorePatterns": [
-    "**/test/**",
-    "**/dto/**"
-  ]
-}
-Setting	Default	Description
-autoScanInterval	10000	Rescan interval (ms)
-ignorePatterns	[]	Glob patterns to exclude
-🔧 Troubleshooting
-Suggestions not appearing?
-
-Ensure your project follows standard Spring Boot structure
-
-Check models have proper getters or Lombok annotations
-
-Run manual rescan command
-
-Verify no relevant files in ignore patterns
-
-Console Logs
-View extension logs in VS Code Output panel (Ctrl+Shift+U) → Select Model IntelliSense
-
-🌟 Pro Tips
-Partial Matches: Type mobile to find mobileNumber
-
-Case Insensitive: Works with STUDENT.name or Student.Name
-
-Controller Mapping: Understands both:
-
-java
-model.addAttribute("students", studentRepo.findAll());
-model.addAttribute("stud", new Student());
-📝 Release Notes
-2.2.0
-Added Java Record class support
-
-Improved Lombok detection
-
-Fixed nested model handling
-
-Enhanced performance
-
-
-
-
-
-
-@atkiwisolution 
+This extension provides a complete WinForms designer experience within VS Code, with two-way synchronization between the visual designer and the code.
 
