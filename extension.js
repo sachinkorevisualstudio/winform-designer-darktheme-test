@@ -501,33 +501,16 @@ class WinFormsDesignerProvider {
     }
 
     async deleteControlFromCodeBehind(document, controlName) {
-        const edit = new vscode.WorkspaceEdit();
-        let text = document.getText();
-
-        // Remove control declaration
-        const declarationRegex = new RegExp(`private System\\.Windows\\.Forms\\.[\\w]+\\s+${controlName};\\s*\\n`);
-        text = text.replace(declarationRegex, '');
-
-        // Remove control initialization section
-        const controlSectionRegex = new RegExp(`\\s*//\\s*\\n\\s*//\\s${controlName}\\s*\\n[\\s\\S]*?this\\.Controls\\.Add\\(this\\.${controlName}\\);\\s*\\n`);
-        text = text.replace(controlSectionRegex, '');
-
-        // Update Controls.AddRange
-        const addRangeRegex = /this\.Controls\.AddRange\(new System\.Windows\.Forms\.Control\[\] \{([\s\S]*?)\}\);/;
-        const addRangeMatch = text.match(addRangeRegex);
-        if (addRangeMatch) {
-            let controlsList = addRangeMatch[1];
-            controlsList = controlsList.replace(new RegExp(`this\\.${controlName}\\s*,?\\s*`), '');
-            controlsList = controlsList.replace(/,\s*,/, ',').replace(/,\s*\n\s*\}/, '\n            }');
-            text = text.replace(addRangeRegex, `this.Controls.AddRange(new System.Windows.Forms.Control[] {${controlsList}});`);
-        }
-
-        const fullRange = new vscode.Range(
-            document.positionAt(0),
-            document.positionAt(text.length)
+        const formData = this.parseCSharpForm(
+            document.getText(),
+            document.fileName
         );
-        edit.replace(document.uri, fullRange, text);
-        await vscode.workspace.applyEdit(edit);
+
+        formData.controls = formData.controls.filter(
+            c => c.name !== controlName
+        );
+
+        await this.updateFormDesign(document, formData);
     }
 
     async renameForm(document, newName) {
